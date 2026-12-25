@@ -21,7 +21,7 @@
   const shown = w => w.kanji || w.kana;
 
   const wordCard = w => ({ front: shown(w), back: w.mean, sub: w.kanji ? w.kana : '', say: w.kana });
-  const kanjiCard = k => ({ front: k.c, back: k.hv, sub: `${k.mean} · On: ${k.on}${k.kun ? ' · Kun: ' + k.kun : ''} · ${k.word}（${k.read}）${k.wmean}`, say: k.read });
+  const kanjiCard = k => ({ front: k.c, back: k.hv, sub: `${k.mean} · On: ${k.on}${k.kun ? ' · Kun: ' + k.kun : ''} · ${k.word}（${k.read}）${k.wmean}`, say: k.say });
 
   // Lật thẻ tự chấm: Nhớ / Chưa nhớ
   function review(title, items, done) {
@@ -104,8 +104,8 @@
   const kanjiOpts = { group: Object.keys(KANJI)[0], mode: 'card' };
   function kanjiQuestion(k, mode) {
     const others = kanjis.filter(x => x.c !== k.c);
-    const base = { srs: k.id, say: k.read, textOptions: true, lang: 'ja', label: `${k.c} ${k.hv} (${k.mean}) · ${k.word}（${k.read}）` };
-    if (mode === 'read') return { ...base, type: 'choice', prompt: k.word, hint: 'Từ này đọc thế nào?', answer: k.read, options: options(k.read, [], others.map(x => x.read).filter(r => r !== k.read)) };
+    const base = { srs: k.id, say: k.say, textOptions: true, lang: 'ja', label: `${k.c} ${k.hv} (${k.mean}) · ${k.word}（${k.read}）` };
+    if (mode === 'read') return { ...base, say: k.read, type: 'choice', prompt: k.word, hint: 'Từ này đọc thế nào?', answer: k.read, options: options(k.read, [], others.map(x => x.read).filter(r => r !== k.read)) };
     if (mode === 'write') return { ...base, type: 'choice', prompt: `${k.hv} – ${k.mean}`, hint: 'Chọn chữ Hán', answer: k.c, options: options(k.c, others.filter(x => x.group === k.group).map(x => x.c), others.map(x => x.c)) };
     const tag = x => `${x.hv} – ${x.mean}`;
     return { ...base, type: 'choice', prompt: k.c, hint: 'Chọn âm Hán Việt và nghĩa', answer: tag(k), options: options(tag(k), others.filter(x => x.group === k.group).map(tag), others.map(tag)) };
@@ -117,7 +117,7 @@
       <h2>Nhóm</h2>${chips('group', Object.keys(KANJI).map(g => [g, g]), o.group)}
       <h2>Kiểu học</h2>${chips('mode', [['card', 'Lật thẻ & tự chấm'], ['mean', 'Chữ → nghĩa'], ['write', 'Nghĩa → chữ'], ['read', 'Cách đọc từ']], o.mode)}
       <div class="row"><button class="primary" id="start">Bắt đầu</button></div>
-      <div class="chart">${list.map(k => `<button data-say="${esc(k.read)}" title="${esc(`${k.word}（${k.read}）${k.wmean}`)}"><span lang="ja">${k.c}</span><small>${k.hv}<br>${esc(k.mean)}</small></button>`).join('')}</div>`);
+      <div class="chart">${list.map(k => `<button data-say="${esc(k.say)}" title="${esc(`${k.word}（${k.read}）${k.wmean}`)}"><span lang="ja">${k.c}</span><small>${k.hv}<br>${esc(k.mean)}</small></button>`).join('')}</div>`);
     bindChips(o, kanji);
     $('#due').onclick = () => review('Ôn kanji', shuffle(due).slice(0, 30), kanji);
     $('#start').onclick = () => o.mode === 'card' ? review(o.group, shuffle(list), kanji) : quiz(o.group, shuffle(list).map(k => kanjiQuestion(k, o.mode)), kanji);

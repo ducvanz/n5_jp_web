@@ -22,6 +22,14 @@ const VERBS = `いく|行く|đi|1;くる|来る|đến|3;かえる|帰る|về|
   .split(';').map(w => { const [kana, kanji, mean, group] = w.split('|'); return { kana, kanji, mean, group: +group }; });
 VOCAB['Động từ'] = VERBS;
 
+// Âm phát khi học riêng một chữ Hán: mặc định là âm Kun đầu tiên (không có thì âm On).
+// Bảng dưới ghi đè những chữ mà âm đó chỉ là gốc từ (đọc riêng bị cụt) hoặc ít dùng.
+const KANJI_SAY = Object.fromEntries((
+  '一いち 二に 三さん 五ご 六ろく 八はち 九きゅう 十じゅう 千せん 円えん 分ふん 天てん 語ご ' +
+  '生いきる 学まなぶ 大おおきい 小ちいさい 高たかい 安やすい 新あたらしい 古ふるい 長ながい 多おおい 少すくない ' +
+  '行いく 来くる 帰かえる 食たべる 飲のむ 見みる 聞きく 読よむ 書かく 話はなす 買かう 会あう 出でる 入はいる 休やすむ 立たつ'
+).split(' ').map(x => [x[0], x.slice(1)]));
+
 // Kanji: "chữ|Hán Việt|nghĩa|âm On|âm Kun|từ ví dụ|cách đọc|nghĩa từ"
 const KANJI = Object.fromEntries(Object.entries({
 'Số & tiền': `一|NHẤT|một|イチ|ひと|一つ|ひとつ|một cái;二|NHỊ|hai|ニ|ふた|二人|ふたり|hai người;三|TAM|ba|サン|みっ|三日|みっか|mùng ba;四|TỨ|bốn|シ|よん・よっ|四月|しがつ|tháng tư;五|NGŨ|năm|ゴ|いつ|五分|ごふん|năm phút;六|LỤC|sáu|ロク|むっ|六時|ろくじ|sáu giờ;七|THẤT|bảy|シチ|なな|七月|しちがつ|tháng bảy;八|BÁT|tám|ハチ|やっ|八百屋|やおや|hàng rau;九|CỬU|chín|キュウ・ク|ここの|九時|くじ|chín giờ;十|THẬP|mười|ジュウ|とお|十日|とおか|mùng mười;百|BÁCH|trăm|ヒャク||百円|ひゃくえん|100 yên;千|THIÊN|nghìn|セン|ち|千円|せんえん|1000 yên;万|VẠN|mười nghìn|マン||一万円|いちまんえん|10000 yên;円|VIÊN|yên, tròn|エン|まる|円い|まるい|tròn`,
@@ -30,4 +38,4 @@ const KANJI = Object.fromEntries(Object.entries({
 'Phương hướng & kích thước': `上|THƯỢNG|trên|ジョウ|うえ|上手|じょうず|giỏi;下|HẠ|dưới|カ・ゲ|した|地下鉄|ちかてつ|tàu điện ngầm;中|TRUNG|trong, giữa|チュウ|なか|中国|ちゅうごく|Trung Quốc;外|NGOẠI|ngoài|ガイ|そと|外国|がいこく|nước ngoài;右|HỮU|phải|ウ|みぎ|右手|みぎて|tay phải;左|TẢ|trái|サ|ひだり|左手|ひだりて|tay trái;前|TIỀN|trước|ゼン|まえ|午前|ごぜん|buổi sáng;後|HẬU|sau|ゴ|あと・うし|後ろ|うしろ|phía sau;東|ĐÔNG|đông|トウ|ひがし|東口|ひがしぐち|cửa đông;西|TÂY|tây|セイ|にし|西口|にしぐち|cửa tây;南|NAM|nam|ナン|みなみ|南口|みなみぐち|cửa nam;北|BẮC|bắc|ホク|きた|北口|きたぐち|cửa bắc;大|ĐẠI|lớn|ダイ・タイ|おお|大学|だいがく|đại học;小|TIỂU|nhỏ|ショウ|ちい|小さい|ちいさい|nhỏ;高|CAO|cao, đắt|コウ|たか|高校|こうこう|trường cấp ba;安|AN|rẻ, yên|アン|やす|安い|やすい|rẻ;新|TÂN|mới|シン|あたら|新聞|しんぶん|báo;古|CỔ|cũ|コ|ふる|古い|ふるい|cũ;長|TRƯỜNG|dài|チョウ|なが|長い|ながい|dài;白|BẠCH|trắng|ハク|しろ|白い|しろい|trắng;多|ĐA|nhiều|タ|おお|多い|おおい|nhiều;少|THIỂU|ít|ショウ|すく・すこ|少し|すこし|một chút`,
 'Thiên nhiên & đời sống': `山|SƠN|núi|サン|やま|富士山|ふじさん|núi Phú Sĩ;川|XUYÊN|sông|セン|かわ|小川|おがわ|suối nhỏ;天|THIÊN|trời|テン|あま|天気|てんき|thời tiết;気|KHÍ|khí, tinh thần|キ・ケ||元気|げんき|khoẻ;雨|VŨ|mưa|ウ|あめ|大雨|おおあめ|mưa to;花|HOA|hoa|カ|はな|花見|はなみ|ngắm hoa;空|KHÔNG|trời, trống|クウ|そら|空港|くうこう|sân bay;電|ĐIỆN|điện|デン||電話|でんわ|điện thoại;車|XA|xe|シャ|くるま|電車|でんしゃ|tàu điện;駅|DỊCH|nhà ga|エキ||駅前|えきまえ|trước ga;道|ĐẠO|đường|ドウ|みち|北海道|ほっかいどう|Hokkaido;店|ĐIẾM|cửa hàng|テン|みせ|書店|しょてん|hiệu sách;社|XÃ|công ty|シャ||会社|かいしゃ|công ty;国|QUỐC|đất nước|コク|くに|外国人|がいこくじん|người nước ngoài;語|NGỮ|ngôn ngữ|ゴ|かた|日本語|にほんご|tiếng Nhật;口|KHẨU|miệng|コウ|くち|入口|いりぐち|lối vào;目|MỤC|mắt|モク|め|目薬|めぐすり|thuốc nhỏ mắt;耳|NHĨ|tai|ジ|みみ|耳|みみ|tai;手|THỦ|tay|シュ|て|手紙|てがみ|thư;足|TÚC|chân|ソク|あし|足りる|たりる|đủ`,
 'Động từ': `行|HÀNH|đi|コウ・ギョウ|い|銀行|ぎんこう|ngân hàng;来|LAI|đến|ライ|く・き|来週|らいしゅう|tuần sau;帰|QUY|về|キ|かえ|帰る|かえる|về;食|THỰC|ăn|ショク|た|食べ物|たべもの|đồ ăn;飲|ẨM|uống|イン|の|飲み物|のみもの|đồ uống;見|KIẾN|nhìn|ケン|み|見せる|みせる|cho xem;聞|VĂN|nghe|ブン|き|聞く|きく|nghe;読|ĐỘC|đọc|ドク|よ|読む|よむ|đọc;書|THƯ|viết|ショ|か|辞書|じしょ|từ điển;話|THOẠI|nói|ワ|はな|会話|かいわ|hội thoại;買|MÃI|mua|バイ|か|買い物|かいもの|mua sắm;会|HỘI|gặp|カイ|あ|会社員|かいしゃいん|nhân viên;出|XUẤT|ra|シュツ|で・だ|出口|でぐち|lối ra;入|NHẬP|vào|ニュウ|はい・い|入る|はいる|đi vào;休|HƯU|nghỉ|キュウ|やす|休み|やすみ|ngày nghỉ;立|LẬP|đứng|リツ|た|立つ|たつ|đứng`,
-}).map(([g, s]) => [g, s.split(';').map(x => { const [c, hv, mean, on, kun, word, read, wmean] = x.split('|'); return { c, hv, mean, on, kun, word, read, wmean }; })]));
+}).map(([g, s]) => [g, s.split(';').map(x => { const [c, hv, mean, on, kun, word, read, wmean] = x.split('|'); return { c, hv, mean, on, kun, word, read, wmean, say: KANJI_SAY[c] || (kun || on).split('・')[0] }; })]));
