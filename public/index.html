@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Học tiếng Nhật N5</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>あ</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home">かな Học N5</a>
+    <nav>
+      <a href="#course">Lộ trình</a>
+      <a href="#smart">Ôn luyện</a>
+      <a href="#kana">Kana</a>
+      <a href="#vocab">Từ vựng</a>
+      <a href="#grammar">Mẫu câu</a>
+      <a href="#kanji">Kanji</a>
+      <a href="#skills">Kỹ năng</a>
+      <a href="#exam">Thi thử</a>
+      <a href="#progress">Tiến độ</a>
+      <a href="#admin" id="admin-link" hidden>Quản trị</a>
+    </nav>
+    <div class="switch" role="group" aria-label="Chọn bảng chữ">
+      <button data-script="hira">ひら Hiragana</button>
+      <button data-script="kata">カタ Katakana</button>
+    </div>
+    <div class="userbar"><a href="#account" id="who"></a><button id="logout" class="mini">Đăng xuất</button></div>
+  </header>
+  <div class="subnav">
+    <a href="#learn">Học từ đầu</a>
+    <a href="#practice">Luyện tập</a>
+    <a href="#words">Đọc từ ghép</a>
+    <a href="#chart">Bảng chữ</a>
+  </div>
+  <main id="app"></main>
+  <script src="api/boot.js"></script>
+  <script src="data.js"></script>
+  <script src="romaji.js"></script>
+  <script src="n5-data.js"></script>
+  <script src="n5-grammar.js"></script>
+  <script src="n5-logic.js"></script>
+  <script src="media/manifest.js"></script>
+  <script src="course-data.js"></script>
+  <script src="course-map.js"></script>
+  <script src="app.js"></script>
+  <script src="n5.js"></script>
+  <script src="course.js"></script>
+  <script src="smart.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

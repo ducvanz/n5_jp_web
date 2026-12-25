@@ -1,0 +1,27 @@
+services:
+  kana:
+    build: .
+    image: kana-app:latest
+    container_name: kana-app
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      # audio và ảnh trang sách, tạo bằng tools/build-media.sh
+      - ./media:/usr/share/nginx/html/media:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  api:
+    build: ./server
+    image: kana-api:latest
+    container_name: kana-api
+    environment:
+      # lấy từ file .env (xem .env.example), chỉ dùng khi chưa có tài khoản admin; đổi mật khẩu trong app sau lần đăng nhập đầu
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - kana-data:/data
+    restart: unless-stopped
+volumes:
+  kana-data:
